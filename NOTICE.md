@@ -1,6 +1,6 @@
 # Notice – sources and licenses of the sample files
 
-The sample files in this repository were created by third parties. They are redistributed unchanged (only renamed) under their original licenses.
+The sample files in this repository were created by third parties. Files in `ksef/`, `zugferd/` and the three original `xrechnung/` examples are redistributed unchanged (only renamed) under their original licenses. Five files were modified by eInvoiceTool; they are listed under "Modified files" below, and each carries a notice at the top of the file (Apache License 2.0, section 4(b)).
 
 ## ksef/
 
@@ -22,6 +22,18 @@ The sample files in this repository were created by third parties. They are redi
 |---|---|---|---|
 | `zugferd-en16931-example.pdf` | `EN16931_Einfach.pdf` | Mustang project test resources, https://github.com/ZUGFeRD/mustangproject | Apache License 2.0 |
 | `zugferd-extended-foreign-currency.pdf` | `EXTENDED_Fremdwaehrung_wdis_fx-pdfa4.pdf` | same | Apache License 2.0 |
+
+## Modified files
+
+All five are based on `01.01a-INVOICE_ubl.xml` from the KoSIT XRechnung test suite (https://github.com/itplr-kosit/xrechnung-testsuite), Apache License 2.0, © KoSIT. Changed by eInvoiceTool in December 2026; a comment at the top of each file states the change.
+
+| File | Change |
+|---|---|
+| `xrechnung/xrechnung-3.0-ubl-with-attachments.xml` | Added three additional supporting documents (BG-24): an embedded PDF delivery note, an embedded PNG timesheet and an external link. The embedded PDF and PNG were created by eInvoiceTool and contain only fictitious data. |
+| `invalid/xrechnung-br-de-15-buyer-reference-missing.xml` | Removed the buyer reference (BT-10). Intentionally invalid (BR-DE-15). |
+| `invalid/xrechnung-br-de-18-skonto-wrong-format.xml` | Replaced the payment terms (BT-20) with `#SKONTO#TAGE=14#PROZENT=2,00#` (comma instead of dot). Intentionally invalid (BR-DE-18). |
+| `invalid/xrechnung-br-de-21-wrong-specification-id.xml` | Changed the specification identifier (BT-24) to end in `xrechnung_3.0.2`. Triggers warning BR-DE-21. |
+| `invalid/xrechnung-br-de-27-seller-phone-too-short.xml` | Replaced the seller contact phone (BT-42) with `-`. Triggers warning BR-DE-27. |
 
 All invoice data in these files (names, addresses, tax and bank numbers) is fictitious test data.
 

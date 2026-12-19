@@ -11,9 +11,23 @@ Every file can be opened as a readable invoice in a free online viewer: no uploa
 | KSeF FA(3) | 🇵🇱 Poland | XML (FA(3)) | [ksef/ksef-fa3-example.xml](ksef/ksef-fa3-example.xml) | [Open in KSeF viewer](https://einvoicetool.com/ksef-invoice-viewer/?sample=ksef-fa3-przyklad.xml) |
 | XRechnung 3.0 | 🇩🇪 Germany | UBL 2.1 | [xrechnung/xrechnung-3.0-ubl-example.xml](xrechnung/xrechnung-3.0-ubl-example.xml) | [Open in XRechnung viewer](https://einvoicetool.com/xrechnung-file-viewer/?sample=xrechnung-3.0-ubl-beispiel.xml) |
 | XRechnung 3.0 (several lines) | 🇩🇪 Germany | UBL 2.1 | [xrechnung/xrechnung-3.0-ubl-multiple-lines.xml](xrechnung/xrechnung-3.0-ubl-multiple-lines.xml) | [Open in XRechnung viewer](https://einvoicetool.com/xrechnung-file-viewer/?sample=xrechnung-3.0-ubl-mehrere-positionen.xml) |
+| XRechnung 3.0 with attachments (PDF, PNG, link) | 🇩🇪 Germany | UBL 2.1 | [xrechnung/xrechnung-3.0-ubl-with-attachments.xml](xrechnung/xrechnung-3.0-ubl-with-attachments.xml) | [Open in XRechnung viewer](https://einvoicetool.com/xrechnung-file-viewer/?sample=xrechnung-3.0-ubl-mit-anhang.xml) |
 | XRechnung 3.0 | 🇩🇪 Germany | UN/CEFACT CII | [xrechnung/xrechnung-3.0-cii-example.xml](xrechnung/xrechnung-3.0-cii-example.xml) | [Open in XRechnung viewer](https://einvoicetool.com/xrechnung-file-viewer/?sample=xrechnung-3.0-cii-beispiel.xml) |
 | ZUGFeRD 2 / Factur-X – EN 16931 | 🇩🇪 🇫🇷 | PDF/A-3 + CII | [zugferd/zugferd-en16931-example.pdf](zugferd/zugferd-en16931-example.pdf) | [Open in ZUGFeRD viewer](https://einvoicetool.com/zugferd-invoice-viewer/?sample=zugferd-en16931-beispiel.pdf) |
 | ZUGFeRD 2 / Factur-X – EXTENDED, foreign currency | 🇩🇪 🇫🇷 | PDF/A + CII | [zugferd/zugferd-extended-foreign-currency.pdf](zugferd/zugferd-extended-foreign-currency.pdf) | [Open in ZUGFeRD viewer](https://einvoicetool.com/zugferd-invoice-viewer/?sample=zugferd-extended-fremdwaehrung.pdf) |
+
+## Broken files for testing validators
+
+Each file below is the KoSIT XRechnung sample with **exactly one field changed on purpose**, so it triggers one specific rule. Use them to test your own validator or software, or to see what a validation report looks like.
+
+| File | Triggers | Severity | Explained |
+|---|---|---|---|
+| [invalid/xrechnung-br-de-15-buyer-reference-missing.xml](invalid/xrechnung-br-de-15-buyer-reference-missing.xml) | BR-DE-15 – buyer reference (BT-10) removed | Error | [EN](https://einvoicetool.com/e-invoice-validator/error-codes/br-de-15/) · [DE](https://einvoicetool.com/de/xrechnung-validator/fehlercodes/br-de-15/) |
+| [invalid/xrechnung-br-de-18-skonto-wrong-format.xml](invalid/xrechnung-br-de-18-skonto-wrong-format.xml) | BR-DE-18 – cash discount written as `PROZENT=2,00` (comma instead of dot) | Error | [EN](https://einvoicetool.com/e-invoice-validator/error-codes/br-de-18/) · [DE](https://einvoicetool.com/de/xrechnung-validator/fehlercodes/br-de-18/) |
+| [invalid/xrechnung-br-de-21-wrong-specification-id.xml](invalid/xrechnung-br-de-21-wrong-specification-id.xml) | BR-DE-21 – specification identifier (BT-24) ends in `xrechnung_3.0.2` | Warning | [EN](https://einvoicetool.com/e-invoice-validator/error-codes/br-de-21/) · [DE](https://einvoicetool.com/de/xrechnung-validator/fehlercodes/br-de-21/) |
+| [invalid/xrechnung-br-de-27-seller-phone-too-short.xml](invalid/xrechnung-br-de-27-seller-phone-too-short.xml) | BR-DE-27 – seller phone (BT-42) is `-` | Warning | [EN](https://einvoicetool.com/e-invoice-validator/error-codes/br-de-27/) · [DE](https://einvoicetool.com/de/xrechnung-validator/fehlercodes/br-de-27/) |
+
+Checked with the XRechnung 3.0.2 rules (KoSIT Schematron 2.6.0, CEN 1.3.17): each file gives only the listed result. Files with a *warning* are still valid XRechnung.
 
 ## What are these formats?
 
@@ -63,7 +77,7 @@ All error codes: [English](https://einvoicetool.com/e-invoice-validator/error-co
 
 ## Sources and licenses
 
-These files were not written by us. They come from official and open-source projects and keep their original licenses – see [NOTICE.md](NOTICE.md). Only the file names were changed.
+These files were not written by us. They come from official and open-source projects and keep their original licenses – see [NOTICE.md](NOTICE.md). The files in `ksef/`, `zugferd/` and the original `xrechnung/` examples are unchanged (only renamed). The files in `invalid/` and `xrechnung/xrechnung-3.0-ubl-with-attachments.xml` were modified by us; each says so at the top of the file, and NOTICE.md lists every change.
 
 The texts in this repository (README, NOTICE) are licensed under the [Apache License 2.0](LICENSE).
 
