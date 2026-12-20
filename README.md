@@ -18,7 +18,7 @@ Every file can be opened as a readable invoice in a free online viewer: no uploa
 
 ## Broken files for testing validators
 
-Each file below is the KoSIT XRechnung sample with **exactly one field changed on purpose**, so it triggers one specific rule. Use them to test your own validator or software, or to see what a validation report looks like.
+Each file below is the KoSIT XRechnung sample with **one fault added on purpose**, so it triggers one specific rule. Use them to test your own validator or software, or to see what a validation report looks like.
 
 | File | Triggers | Severity | Explained |
 |---|---|---|---|
