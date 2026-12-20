@@ -34,6 +34,8 @@ All five are based on `01.01a-INVOICE_ubl.xml` from the KoSIT XRechnung test sui
 | `invalid/xrechnung-br-de-18-skonto-wrong-format.xml` | Replaced the payment terms (BT-20) with `#SKONTO#TAGE=14#PROZENT=2,00#` (comma instead of dot). Intentionally invalid (BR-DE-18). |
 | `invalid/xrechnung-br-de-21-wrong-specification-id.xml` | Changed the specification identifier (BT-24) to end in `xrechnung_3.0.2`. Triggers warning BR-DE-21. |
 | `invalid/xrechnung-br-de-27-seller-phone-too-short.xml` | Replaced the seller contact phone (BT-42) with `-`. Triggers warning BR-DE-27. |
+| `invalid/xrechnung-br-co-15-totals-off-by-one-cent.xml` | Changed the invoice total with VAT (BT-112) and the amount due (BT-115) from 336.90 to 336.91. Intentionally invalid (BR-CO-15). |
+| `invalid/xrechnung-peppol-r010-buyer-electronic-address-missing.xml` | Removed the buyer electronic address (BT-49). Intentionally invalid (PEPPOL-EN16931-R010). |
 
 All invoice data in these files (names, addresses, tax and bank numbers) is fictitious test data.
 
